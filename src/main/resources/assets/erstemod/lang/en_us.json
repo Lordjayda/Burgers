@@ -6,6 +6,8 @@
  "item.erstemod.tomato_slice" : "Tomato Slice",
  "item.erstemod.patty" : "Burger Patty",
  "item.erstemod.raw_patty" : "Raw Burger Patty",
+ "item.erstemod.patty_chicken" : "Chicken Burger Patty",
+ "item.erstemod.raw_patty_chicken" : "Raw Chicken Burger Patty",
  "item.erstemod.bun" : "Burger Bun",
  "item.erstemod.bottom_bun" : "Bottom Bun",
  "item.erstemod.top_bun" : "Top Bun",
