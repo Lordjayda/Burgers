@@ -28,6 +28,8 @@ public class ModItems {
     public static final Item TOMATO_SEED = registerItem( "tomato_seed", properties -> new BlockItem(ModBlocks.tomatocrop, properties.useItemDescriptionPrefix()));
     public static final Item PATTY = registerItem( "patty", properties -> new Item(properties.food(ModFoods.patty)));
     public static final Item RAW_PATTY = registerItem( "raw_patty", properties -> new Item(properties.food(ModFoods.raw_patty)));
+    public static final Item PATTY_CHICKEN = registerItem( "patty_chicken", properties -> new Item(properties.food(ModFoods.patty_chicken)));
+    public static final Item RAW_PATTY_CHICKEN = registerItem( "raw_patty_chicken", properties -> new Item(properties.food(ModFoods.raw_patty_chicken)));
     public static final Item BUN = registerItem( "bun", Item::new );
     public static final Item TOP_BUN = registerItem( "top_bun", Item::new );
     public static final Item BOTTOM_BUN = registerItem( "bottom_bun", Item::new );
@@ -39,6 +41,7 @@ public class ModItems {
                     new CuttableItem(LETTUCEHEAD, new ItemStack(LETTUCE, 4)),
                     new CuttableItem(TOMATO, new ItemStack(TOMATO_SLICE, 4)),
                     new CuttableItem(Items.BEEF, new ItemStack(RAW_PATTY, 1)),
+                    new CuttableItem(Items.CHICKEN, new ItemStack(RAW_PATTY_CHICKEN)),
                     new CuttableItem(BUN, List.of(new ItemStack(TOP_BUN, 1), new ItemStack(BOTTOM_BUN, 1))),
                     new CuttableItem(Items.BAKED_POTATO, List.of(new ItemStack(FRIES, 1)))
         );

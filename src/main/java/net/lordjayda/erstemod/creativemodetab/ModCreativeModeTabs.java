@@ -29,6 +29,8 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.BOTTOM_BUN);
                                 output.accept(ModItems.PATTY);
                                 output.accept(ModItems.RAW_PATTY);
+                                output.accept(ModItems.PATTY_CHICKEN);
+                                output.accept(ModItems.RAW_PATTY_CHICKEN);
                                 output.accept(ModBlocks.CUTTING_BOARD);
                                 output.accept(ModBlocks.ASSEMBLER);
                                 output.accept(ModItems.FRIES);
