@@ -2,7 +2,8 @@
 	"format_version": "1.21.11",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"crop": "erstemod:block/lettuce_head_crop_stage1"
+		"crop": "erstemod:block/lettuce_head_crop_stage1",
+		"particle": "erstemod:block/lettuce_head_crop_stage1"
 	},
 	"elements": [
 		{
