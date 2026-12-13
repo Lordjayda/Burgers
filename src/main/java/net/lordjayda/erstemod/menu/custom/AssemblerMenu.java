@@ -117,7 +117,13 @@ public class AssemblerMenu extends AbstractContainerMenu {
                         int finH = (int) ((double) h /noi * ((1.2f*(noi*0.3f))+1));
                         float finS = Math.min(s, 1f);
                         newBurger.set(DataComponents.FOOD, new FoodProperties(finH,finS,false));
-                        newBurger.set(DataComponents.CONSUMABLE, new Consumable((1f+(float) h /10), ItemUseAnimation.EAT, SoundEvents.GENERIC_EAT,true,List.of()));
+                        newBurger.set(DataComponents.CONSUMABLE,
+                                Consumable.builder()
+                                        .consumeSeconds(1f+(float) h /10)
+                                        .animation(ItemUseAnimation.EAT)
+                                        .sound(SoundEvents.GENERIC_EAT)
+                                        .hasConsumeParticles(true)
+                                        .build());
 
                         tooltipList.add(Component.empty());
                         tooltipList.add(Component.translatable("item.erstemod.burger.hunger").withColor(TextColor.WHITE).append(String.valueOf(finH)));
@@ -147,7 +153,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         addPlayerHotbar(inv);
 
         //bottom bun
-        addSlot(new Slot(inventory, 0, 73, 65) {
+        addSlot(new Slot(inventory, 0, 73, 65, Slot.Section.CONTAINER) {
             @Override
             public int getMaxStackSize() {
                 return 1;
@@ -168,7 +174,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         });
 
         //top bun
-        addSlot(new Slot(inventory, 8, 73, 13) {
+        addSlot(new Slot(inventory, 8, 73, 13, Slot.Section.CONTAINER) {
             @Override
             public int getMaxStackSize() {
                 return 1;
@@ -188,7 +194,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         });
 
         //Ingredient Slot 1
-        addSlot(new Slot(inventory, 1, 16, 39) {
+        addSlot(new Slot(inventory, 1, 16, 39, Slot.Section.CONTAINER) {
             @Override
             public int getMaxStackSize() {
                 return 1;
@@ -208,7 +214,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         });
 
         //Ingredient Slot 2
-        addSlot(new Slot(inventory, 2, 35, 39) {
+        addSlot(new Slot(inventory, 2, 35, 39, Slot.Section.CONTAINER) {
             @Override
             public int getMaxStackSize() {
                 return 1;
@@ -228,7 +234,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         });
 
         //Ingredient Slot 3
-        addSlot(new Slot(inventory, 3, 54, 39) {
+        addSlot(new Slot(inventory, 3, 54, 39, Slot.Section.CONTAINER) {
             @Override
             public int getMaxStackSize() {
                 return 1;
@@ -248,7 +254,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         });
 
         //Ingredient Slot 4
-        addSlot(new Slot(inventory, 4, 73, 39) {
+        addSlot(new Slot(inventory, 4, 73, 39, Slot.Section.CONTAINER) {
             @Override
             public int getMaxStackSize() {
                 return 1;
@@ -268,7 +274,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         });
 
         //Ingredient Slot 5
-        addSlot(new Slot(inventory, 5, 92, 39) {
+        addSlot(new Slot(inventory, 5, 92, 39, Slot.Section.CONTAINER) {
             @Override
             public int getMaxStackSize() {
                 return 1;
@@ -288,7 +294,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         });
 
         //sauce 1
-        addSlot(new Slot(inventory, 6, 92, 13) {
+        addSlot(new Slot(inventory, 6, 92, 13, Slot.Section.CONTAINER) {
             @Override
             public int getMaxStackSize() {
                 return 1;
@@ -308,7 +314,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         });
 
         //sauce 2
-        addSlot(new Slot(inventory, 7, 92, 65) {
+        addSlot(new Slot(inventory, 7, 92, 65, Slot.Section.CONTAINER) {
             @Override
             public int getMaxStackSize() {
                 return 1;
@@ -327,7 +333,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
             }
         });
         // Result Slot
-        addSlot(new Slot(inventory, 9, 141, 36) {
+        addSlot(new Slot(inventory, 9, 141, 36, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -405,14 +411,14 @@ public class AssemblerMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.CONTAINER));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.CONTAINER));
         }
     }
 
