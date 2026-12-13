@@ -103,7 +103,7 @@ public class CuttingBoard extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         level.addParticle(ParticleTypes.ANGRY_VILLAGER, pos.getX() + 0.5, pos.getY() -0.6, pos.getZ() +0.5, 0 ,1 ,0);
 
-        level.playLocalSound(player, SoundEvents.ANVIL_HIT , SoundSource.BLOCKS, 2f,  1f );
+        level.playLocalSound(player, SoundEvents.ANVIL.hitSound().get().value() , SoundSource.BLOCKS, 2f,  1f );
 
         return InteractionResult.SUCCESS;
     }
