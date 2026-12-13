@@ -22,10 +22,10 @@ import java.util.Set;
 
 public class ModVillagers {
     public static final ResourceKey<PoiType> LORDJAYDA_POI_KEY = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, Identifier.fromNamespaceAndPath(Erstemod.MOD_ID, "lordjayda_poi"));
-    public static final PoiType LORDJAYDA_POI = PoiTypes.register(BuiltInRegistries.POINT_OF_INTEREST_TYPE, LORDJAYDA_POI_KEY, Set.of(ModBlocks.CUTTING_BOARD.defaultBlockState()), 1, 5);
+    public static final PoiType LORDJAYDA_POI = PoiTypes.register(LORDJAYDA_POI_KEY, Set.of(ModBlocks.CUTTING_BOARD.defaultBlockState()), 1, 5).value();
 
     public static final VillagerProfession FAST_FOOD_WORKER = registerVillagerProfession("fast_food_worker", "FAST_FOOD_WORKER", LORDJAYDA_POI_KEY,
-            SoundEvents.BAMBOO_WOOD_HIT, Int2ObjectMap.ofEntries(
+            SoundEvents.BAMBOO_WOOD.hitSound().get().value(), Int2ObjectMap.ofEntries(
                     Int2ObjectMap.entry(1, ModTradeSets.FAST_FOOD_WORKER_1)
             ));
 
