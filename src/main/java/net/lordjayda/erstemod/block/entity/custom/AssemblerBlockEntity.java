@@ -3,6 +3,7 @@ package net.lordjayda.erstemod.block.entity.custom;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.lordjayda.erstemod.menu.custom.AssemblerMenu;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -80,7 +81,7 @@ public class AssemblerBlockEntity extends BlockEntity implements Container, Exte
     }
 
     @Override
-    public @NonNull CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public @NonNull CompoundTag getUpdateTag(final HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 
