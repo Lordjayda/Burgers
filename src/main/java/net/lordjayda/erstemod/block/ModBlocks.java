@@ -1,5 +1,6 @@
 package net.lordjayda.erstemod.block;
 
+import net.fabricmc.fabric.impl.datagen.client.SoundTypeBuilderImpl;
 import net.lordjayda.erstemod.Erstemod;
 import net.lordjayda.erstemod.block.custom.Assembler;
 import net.lordjayda.erstemod.block.custom.LettuceCropBlock;
@@ -10,12 +11,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -27,17 +29,17 @@ public class ModBlocks {
 
     public static final Block CUTTING_BOARD =registerBlock("cutting_board",
             properties -> new CuttingBoard(properties.strength(0.2f)
-                    .sound(SoundType.BAMBOO_WOOD)));
+                    .sound(BlockSoundSets.BAMBOO_WOOD)));
 
     public static final Block ASSEMBLER =registerBlock("assembler",
             properties -> new Assembler(properties.strength(0.2f)
-                    .sound(SoundType.BAMBOO_WOOD)));
+                    .sound(BlockSoundSets.BAMBOO_WOOD)));
 
     public static final Block lettuce_headcrop =registerBlock("lettuce_headcrop",
-            properties -> new LettuceCropBlock(properties.noCollision().randomTicks().instabreak().sound(SoundType.CROP)
+            properties -> new LettuceCropBlock(properties.noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP)
                     .pushReaction(PushReaction.POPPED)));
     public static final Block tomatocrop =registerBlock("tomatocrop",
-            properties -> new TomatoCropBlock(properties.noCollision().randomTicks().instabreak().sound(SoundType.CROP)
+            properties -> new TomatoCropBlock(properties.noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP)
                     .pushReaction(PushReaction.POPPED)));
 // das kopieren für neuen block
 
