@@ -2,6 +2,7 @@ package net.lordjayda.erstemod.block.entity.custom;
 
 import net.lordjayda.erstemod.block.entity.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -78,7 +79,7 @@ public class CuttingBoardBlockEntity extends BlockEntity implements ContainerSin
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(final HolderGetter.Provider registries) {
         return super.getUpdateTag(registries);
     }
 
