@@ -14,6 +14,8 @@
  "item.erstemod.lettuce_seed" : "Lettuce Seed",
  "item.erstemod.tomato_seed" : "Tomato Seed",
  "item.erstemod.fries" : "Fries",
+ "item.erstemod.dirt_patty": "Dirt Patty",
+ "item.erstemod.mutant_dirt_patty": "Mutant Dirt Patty",
  "creativemodetab.erstemod.burgers": "Burgers",
  "block.erstemod.cutting_board" : "Cutting Board",
  "advancement.erstemod.root.title": "Burgers",

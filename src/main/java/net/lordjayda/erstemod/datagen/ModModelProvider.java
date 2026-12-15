@@ -40,6 +40,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.BOTTOM_BUN, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.TOMATO_SLICE, ModelTemplates.FLAT_ITEM);
         */
+        //itemModelGenerators.generateFlatItem(ModItems.DIRT_PATTY, ModelTemplates.FLAT_ITEM);
 
     }
 }

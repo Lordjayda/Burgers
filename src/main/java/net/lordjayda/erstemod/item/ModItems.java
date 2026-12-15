@@ -34,6 +34,8 @@ public class ModItems {
     public static final Item TOP_BUN = registerItem( "top_bun", Item::new );
     public static final Item BOTTOM_BUN = registerItem( "bottom_bun", Item::new );
     public static final Item FRIES = registerItem( "fries", properties -> new Item(properties.food(ModFoods.fries)));
+    public static final Item DIRT_PATTY = registerItem( "dirt_patty", properties -> new Item(properties.food(ModFoods.bad_patty)));
+    public static final Item MUTANT_DIRT_PATTY = registerItem( "mutant_dirt_patty", properties -> new Item(properties.food(ModFoods.bad_patty)));
 
 
     public static List<CuttableItem> getCuttableItems() {
@@ -43,7 +45,10 @@ public class ModItems {
                     new CuttableItem(Items.BEEF, new ItemStack(RAW_PATTY, 1)),
                     new CuttableItem(Items.CHICKEN, new ItemStack(RAW_PATTY_CHICKEN)),
                     new CuttableItem(BUN, List.of(new ItemStack(TOP_BUN, 1), new ItemStack(BOTTOM_BUN, 1))),
-                    new CuttableItem(Items.BAKED_POTATO, List.of(new ItemStack(FRIES, 1)))
+                    new CuttableItem(Items.BAKED_POTATO, List.of(new ItemStack(FRIES, 1))),
+                    new CuttableItem(Items.DIRT, new ItemStack(DIRT_PATTY, 2)),
+                    new CuttableItem(DIRT_PATTY, new ItemStack(MUTANT_DIRT_PATTY, 1)),
+                    new CuttableItem(MUTANT_DIRT_PATTY, new ItemStack(DIRT_PATTY, 1))
         );
     }
 

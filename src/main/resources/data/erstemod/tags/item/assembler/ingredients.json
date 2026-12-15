@@ -3,6 +3,8 @@
     "erstemod:lettuce",
     "erstemod:patty",
     "erstemod:tomato_slice",
-    "erstemod:patty_chicken"
+    "erstemod:patty_chicken",
+    "erstemod:dirt_patty",
+    "erstemod:mutant_dirt_patty"
   ]
 }
