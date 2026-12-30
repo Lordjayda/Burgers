@@ -5,7 +5,6 @@ import net.lordjayda.burgers.Burgers;
 import net.lordjayda.burgers.item.ModItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -20,11 +19,11 @@ public class ModVillagerTrades {
 
     public static void bootstrap(BootstrapContext<VillagerTrade> context) {
         context.register(FAST_FOOD_WOKER_1_lettuce_seed, VillagerTrade.builder(new TradeCost(Items.EMERALD, 4), new ItemStackTemplate(ModItems.LETTUCE_SEED, 12),4, 1, 1).build());
-        context.register(FAST_FOOD_WOKER_1_tomato_seed, VillagerTrade.builder(new TradeCost(Items.EMERALD, 4), new ItemStackTemplate(ModItems.TOMATO_SEED, 12),4, 1, 1).build());            ;
+        context.register(FAST_FOOD_WOKER_1_tomato_seed, VillagerTrade.builder(new TradeCost(Items.EMERALD, 4), new ItemStackTemplate(ModItems.TOMATO_SEED, 12),4, 1, 1).build());
     }
 
 
     private static ResourceKey<VillagerTrade> createKey(String name) {
-        return ResourceKey.create(Registries.VILLAGER_TRADE, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, name));
+        return ResourceKey.create(Registries.VILLAGER_TRADE, Burgers.res(name));
     }
 }

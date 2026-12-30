@@ -1,0 +1,32 @@
+{
+  "parent": "burgers:burgers/craftbun",
+  "criteria": {
+    "cutBun": {
+      "conditions": {
+        "items": [
+          {
+            "items": "burgers:bun"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.burgers.cutBun.description"
+    },
+    "icon": {
+      "id": "burgers:bottom_bun"
+    },
+    "title": {
+      "translate": "advancements.burgers.cutBun.title"
+    }
+  },
+  "requirements": [
+    [
+      "cutBun"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

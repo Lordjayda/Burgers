@@ -7,7 +7,6 @@ import net.lordjayda.burgers.block.entity.custom.AssemblerBlockEntity;
 import net.lordjayda.burgers.block.entity.custom.CuttingBoardBlockEntity;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class ModBlockEntities {
@@ -17,10 +16,10 @@ public class ModBlockEntities {
     }
 
     public static final BlockEntityType<CuttingBoardBlockEntity> cuttingboard_be=
-            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, "cuttingboard_be"),
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Burgers.res("cuttingboard_be"),
                     FabricBlockEntityTypeBuilder.create(CuttingBoardBlockEntity::new, ModBlocks.CUTTING_BOARD) .build());
     public static final BlockEntityType<AssemblerBlockEntity> assembler_be=
-            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, "assembler_be"),
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Burgers.res("assembler_be"),
                     FabricBlockEntityTypeBuilder.create(AssemblerBlockEntity::new, ModBlocks.ASSEMBLER) .build());
 
 }

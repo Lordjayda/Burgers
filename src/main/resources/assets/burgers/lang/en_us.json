@@ -22,10 +22,12 @@
  "advancements.burgers.plant_custom.description": "First seed planted",
  "advancements.burgers.harvestcutsomplant.title": "Ingredients harvested",
  "advancements.burgers.harvestcutsomplant.description": "Harvest a burger ingredient",
- "advancements.burgers.cookmeat.title": "Cooked Patty",
+ "advancements.burgers.cookmeat.title": "Cook a Patty",
  "advancements.burgers.cookmeat.description": "Cook a patty in a oven",
  "advancements.burgers.cutmeat.title": "Make a patty",
  "advancements.burgers.cutmeat.description": "Cut Beef on a cutting Board",
+ "advancements.burgers.assemble.title": "BURBER ASSEMBLE",
+ "advancements.burgers.assemble.description": "assemble da Burber",
  "villager_profession.burgers.fast_food_worker": "Fast-Food Worker",
  "block.burgers.assembler" : "Assembler",
  "block.burgers.assembler.menu" : "Assembler",
@@ -34,6 +36,10 @@
  "item.burgers.burger.saturation": "Saturation modifier: ",
  "item.burgers.burger.sauces": "Sauces:",
  "item.burgers.burger.none": "none",
- "rei.integration.burgers.title" : "Assembler",
- "rei.integration.burgers.cutting": "Cutting"
+ "rei.integration.burgers.title" : "Assemble",
+ "rei.integration.burgers.cutting": "Cut",
+ "advancements.burgers.craftBun.description": "Craft a Bun",
+ "advancements.burgers.craftBun.title": "Baker",
+ "advancements.burgers.cutBun.title": "Cut the Bun in half",
+ "advancements.burgers.cutBun.description": "Cut the Bun on the Cutting Board"
 }

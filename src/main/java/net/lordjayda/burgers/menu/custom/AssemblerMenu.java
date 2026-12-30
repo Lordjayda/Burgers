@@ -32,12 +32,13 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 public class AssemblerMenu extends AbstractContainerMenu {
     private final Container inventory;
     @Override
-    public void slotsChanged(@NonNull Container container) {
+    public void slotsChanged(Container container) {
         boolean canCraft = !inventory.getItem(0).isEmpty() && !inventory.getItem(8).isEmpty();
 
         if (container == this.inventory && inventory instanceof BlockEntity blockEntity) {
@@ -195,7 +196,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
             }
             @Override
             public boolean mayPlace(ItemStack stack) {
-            return stack.is(ModTags.Items.ASSEMBLER_INGREDIENTS);
+                return stack.is(ModTags.Items.ASSEMBLER_INGREDIENTS);
             }
             public Identifier getNoItemIcon() {
                 return Identifier.fromNamespaceAndPath(Burgers.MOD_ID,"container/slot/ingredient");
@@ -377,7 +378,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
             if (!moveSingleItemToAssembler(sourceStack)) {
                 return ItemStack.EMPTY;
             }
-         return ItemStack.EMPTY;  // EMPTY_ITEM
+            return ItemStack.EMPTY;  // EMPTY_ITEM
         } else if (pIndex < TE_INVENTORY_FIRST_SLOT_INDEX + TE_INVENTORY_SLOT_COUNT) {
             // This is a TE slot so merge the stack into the players inventory
             if (!moveItemStackTo(sourceStack, VANILLA_FIRST_SLOT_INDEX, VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT, false)) {

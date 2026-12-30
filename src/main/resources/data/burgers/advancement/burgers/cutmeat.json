@@ -1,11 +1,11 @@
 {
-  "parent": "burgers:burgers/cutmeat",
+  "parent": "burgers:burgers/root",
   "criteria": {
-    "LETTUCE": {
+    "raw_patty": {
       "conditions": {
         "items": [
           {
-            "items": "burgers:patty"
+            "items": "burgers:raw_patty"
           }
         ]
       },
@@ -14,18 +14,18 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.tutorialmod.cookmeat.description"
+      "translate": "advancements.burgers.cutmeat.description"
     },
     "icon": {
-      "id": "burgers:patty"
+      "id": "burgers:raw_patty"
     },
     "title": {
-      "translate": "advancements.tutorialmod.cookmeat.title"
+      "translate": "advancements.burgers.cutmeat.title"
     }
   },
   "requirements": [
     [
-      "LETTUCE"
+      "raw_patty"
     ]
   ],
   "sends_telemetry_event": true

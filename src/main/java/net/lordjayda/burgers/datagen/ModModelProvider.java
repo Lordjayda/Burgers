@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import org.jspecify.annotations.NonNull;
 
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricPackOutput output) {
@@ -11,7 +12,7 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     @Override
-    public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
+    public void generateBlockStateModels(@NonNull BlockModelGenerators blockModelGenerators) {
         /*
         blockModelGenerators.createTrivialCube(ModBlocks.ASSEMBLER);
         blockModelGenerators.createTrivialCube(ModBlocks.CUTTING_BOARD);
@@ -22,7 +23,7 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     @Override
-    public void generateItemModels(ItemModelGenerators itemModelGenerators) {
+    public void generateItemModels(@NonNull ItemModelGenerators itemModelGenerators) {
         /*
         itemModelGenerators.generateFlatItem(ModItems.BURGER, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.LETTUCE, ModelTemplates.FLAT_ITEM);

@@ -13,8 +13,7 @@
 		"jacobnxy"
 	],
 	"contact": {
-		"sources": "https://github.com/Lordjayda/Burgers",
-		"Discord": "https://discord.com/invite/R2fuHwFnrz"
+		"sources": "https://github.com/Lordjayda/Burgers"
 	},
 	"license": "Mit",
 	"icon": "assets/burgers/icon.png",

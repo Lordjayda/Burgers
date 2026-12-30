@@ -20,7 +20,7 @@ public class ModRecipeType {
     public static final RecipeType<BurgeringRecipe> BURGERING = register("burgering");
     public static final RecipeSerializer<SimpleBurgeringRecipe> BURGERING_CEREALIZER =
             Registry.register(BuiltInRegistries.RECIPE_SERIALIZER,
-                    Identifier.fromNamespaceAndPath(Burgers.MOD_ID, "burgering"),
+                    Burgers.res("burgering"),
                     new RecipeSerializer<>(SimpleBurgeringRecipe.CODEC, SimpleBurgeringRecipe.STREAM_CODEC));
     static <T extends Recipe<?>> RecipeType register(final String name) {
         return Registry.register(BuiltInRegistries.RECIPE_TYPE, Identifier.withDefaultNamespace(name), new RecipeType<T>() {

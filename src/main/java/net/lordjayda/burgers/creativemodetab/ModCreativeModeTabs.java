@@ -7,13 +7,12 @@ import net.lordjayda.burgers.item.ModItems;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 public class ModCreativeModeTabs {
     public static final CreativeModeTab burger_tab = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(Burgers.MOD_ID, "burgers"),
+            Burgers.res("burgers"),
             FabricCreativeModeTab.builder().icon(()-> new ItemStack(ModItems.BURGER))
                             .title(Component.translatable("creativemodetab.burgers.burgers"))
                             .displayItems((parameters, output) ->{

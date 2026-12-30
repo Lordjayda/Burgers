@@ -1,11 +1,11 @@
 {
   "parent": "burgers:burgers/root",
   "criteria": {
-    "LETTUCE": {
+    "craftBun": {
       "conditions": {
         "items": [
           {
-            "items": "burgers:raw_patty"
+            "items": "burgers:bun"
           }
         ]
       },
@@ -14,18 +14,18 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.tutorialmod.cutmeat.description"
+      "translate": "advancements.burgers.craftBun.description"
     },
     "icon": {
-      "id": "burgers:raw_patty"
+      "id": "burgers:bun"
     },
     "title": {
-      "translate": "advancements.tutorialmod.cutmeat.title"
+      "translate": "advancements.burgers.craftBun.title"
     }
   },
   "requirements": [
     [
-      "LETTUCE"
+      "craftBun"
     ]
   ],
   "sends_telemetry_event": true

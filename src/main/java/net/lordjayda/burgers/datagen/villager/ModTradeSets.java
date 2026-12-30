@@ -5,7 +5,6 @@ import net.lordjayda.burgers.tags.ModTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.trading.TradeSet;
@@ -23,7 +22,7 @@ public class ModTradeSets {
     }
 
     private static ResourceKey<TradeSet> create(final String id) {
-        return ResourceKey.create(Registries.TRADE_SET, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, id));
+        return ResourceKey.create(Registries.TRADE_SET, Burgers.res( id));
     }
 
     public static Holder.Reference<TradeSet> register(final BootstrapContext<TradeSet> context,

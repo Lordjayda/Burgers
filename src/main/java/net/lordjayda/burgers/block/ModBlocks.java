@@ -8,7 +8,6 @@ import net.lordjayda.burgers.block.custom.TomatoCropBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -40,23 +39,23 @@ public class ModBlocks {
 // das kopieren für neuen block
 
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function){
-        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, name))));
+        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Burgers.res(name))));
         registerBlockItems(name, toRegister);
-        return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, name),toRegister);
+        return Registry.register(BuiltInRegistries.BLOCK, Burgers.res(name),toRegister);
     }
 
     //block mit blockitem registrierer
 
     private static Block registerBlockwithoutBlockItem(String name, Function<BlockBehaviour.Properties, Block> function){
-        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, name))));
-        return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, name),toRegister);
+        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Burgers.res(name))));
+        return Registry.register(BuiltInRegistries.BLOCK, Burgers.res(name),toRegister);
     }
     //block ohne blockitem
 
     private static void registerBlockItems(String name, Block block) {
-        Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, name),
+        Registry.register(BuiltInRegistries.ITEM, Burgers.res(name),
                 new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix()
-                        .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.ITEM, Burgers.res(name)))));
     }
 
     public static ResourceKey<Block> getRK(Block block) {

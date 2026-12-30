@@ -1,0 +1,32 @@
+{
+  "parent": "burgers:burgers/cookmeat",
+  "criteria": {
+    "burberassemble": {
+      "conditions": {
+        "items": [
+          {
+            "items": "burgers:burger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.burgers.assemble.description"
+    },
+    "icon": {
+      "id": "burgers:burger"
+    },
+    "title": {
+      "translate": "advancements.burgers.assemble.title"
+    }
+  },
+  "requirements": [
+    [
+      "burberassemble"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

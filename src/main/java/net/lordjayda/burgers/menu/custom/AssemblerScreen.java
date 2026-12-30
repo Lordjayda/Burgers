@@ -9,8 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 public class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu>  {
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Burgers.MOD_ID,
-            "textures/gui/assembler/assembler_gui.png");
+    private static final Identifier TEXTURE = Burgers.res("textures/gui/assembler/assembler_gui.png");
 
     public AssemblerScreen(AssemblerMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);

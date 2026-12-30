@@ -12,13 +12,10 @@ import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.advancements.triggers.ItemUsedOnLocationTrigger;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -40,8 +37,8 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                     Identifier.withDefaultNamespace("gui/advancements/backgrounds/adventure"),
                     AdvancementType.TASK, true, true, false
             )
-                    .addCriterion("has_cutting_board", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of((HolderGetter<Item>) items, ModBlocks.CUTTING_BOARD)))
-                   .save(output, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, "burgers/root"));
+                    .addCriterion("has_cutting_board", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of( items, ModBlocks.CUTTING_BOARD)))
+                   .save(output, Burgers.res("burgers/root"));
 
             AdvancementHolder plantSeed = Advancement.Builder.advancement()
                     .parent(root)
@@ -55,9 +52,9 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                             false
                     )
                     .requirements(AdvancementRequirements.Strategy.OR)
-                    .addCriterion("LETTUCE", ItemUsedOnLocationTrigger.TriggerInstance.placedBlock((LootItemCondition.Builder) ModBlocks.lettuce_headcrop))
-                    .addCriterion("lettuce", ItemUsedOnLocationTrigger.TriggerInstance.placedBlock((LootItemCondition.Builder) ModBlocks.tomatocrop))
-                    .save(output, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, ":burgers/plant_custom"));
+                    .addCriterion("lettuce", ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(blocks, ModBlocks.lettuce_headcrop))
+                    .addCriterion("tomato", ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(blocks, ModBlocks.tomatocrop))
+                    .save(output, Burgers.res("burgers/plant_custom"));
 
             AdvancementHolder harvestcutsomplant = Advancement.Builder.advancement()
                     .parent(plantSeed)
@@ -71,8 +68,9 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                             false
                     )
                     .requirements(AdvancementRequirements.Strategy.OR)
-                    .addCriterion("LETTUCE", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.PATTY))
-                    .save(output, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, ":burgers/harvestcutsomplant"));
+                    .addCriterion("customplant", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.TOMATO))
+                    .addCriterion("customplant2", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.LETTUCE))
+                    .save(output, Burgers.res("burgers/harvestcutsomplant"));
 
 
 
@@ -88,14 +86,14 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                             false
                     )
                     .requirements(AdvancementRequirements.Strategy.OR)
-                    .addCriterion("LETTUCE", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.RAW_PATTY))
-                    .save(output, Identifier.fromNamespaceAndPath(Burgers.MOD_ID , ":burgers/cutmeat"));
+                    .addCriterion("raw_patty", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.RAW_PATTY))
+                    .save(output, Burgers.res("burgers/cutmeat"));
 
             AdvancementHolder cookmeat = Advancement.Builder.advancement()
                     .parent(cutmeat)
                     .display(
                             ModItems.PATTY,
-                            Component.translatable("advancements.burgers.cookmeat.description"),
+                            Component.translatable("advancements.burgers.cookmeat.title"),
                             Component.translatable("advancements.burgers.cookmeat.description"),
                             AdvancementType.TASK,
                             true,
@@ -103,8 +101,55 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                             false
                     )
                     .requirements(AdvancementRequirements.Strategy.OR)
-                    .addCriterion("LETTUCE", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.PATTY))
-                    .save(output, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, ":burgers/cookmeat"));
+                    .addCriterion("pattycook", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.PATTY))
+                    .save(output, Burgers.res("burgers/cookmeat"));
+        AdvancementHolder craftBun = Advancement.Builder.advancement()
+                .parent(root)
+                .display(
+                        ModItems.BUN,
+                        Component.translatable("advancements.burgers.craftBun.title"),
+                        Component.translatable("advancements.burgers.craftBun.description"),
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false
+                )
+                .requirements(AdvancementRequirements.Strategy.OR)
+                .addCriterion("craftBun", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.BUN))
+                .save(output, Burgers.res("burgers/craftbun"));
+
+        AdvancementHolder cutBun = Advancement.Builder.advancement()
+                .parent(craftBun)
+                .display(
+                        ModItems.BOTTOM_BUN,
+                        Component.translatable("advancements.burgers.cutBun.title"),
+                        Component.translatable("advancements.burgers.cutBun.description"),
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false
+                )
+                .requirements(AdvancementRequirements.Strategy.OR)
+                .addCriterion("cutBun", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.BUN))
+                .save(output, Burgers.res("burgers/cutbun"));
+
+            AdvancementHolder Burgerassemble = Advancement.Builder.advancement()
+                    .parent(harvestcutsomplant)
+                    .parent(craftBun)
+                    .parent(cookmeat)
+
+                    .display(
+                            ModItems.BURGER,
+                            Component.translatable("advancements.burgers.assemble.title"),
+                            Component.translatable("advancements.burgers.assemble.description"),
+                            AdvancementType.TASK,
+                            true,
+                            true,
+                            false
+                    )
+                    .requirements(AdvancementRequirements.Strategy.OR)
+                    .addCriterion("burberassemble", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.BURGER))
+                    .save(output, Burgers.res("burgers/burgerassemble"));
 
         }
 }

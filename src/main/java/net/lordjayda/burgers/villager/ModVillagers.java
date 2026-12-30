@@ -9,7 +9,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -20,7 +19,7 @@ import net.minecraft.world.item.trading.TradeSet;
 import java.util.Set;
 
 public class ModVillagers {
-    public static final ResourceKey<PoiType> LORDJAYDA_POI_KEY = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, "lordjayda_poi"));
+    public static final ResourceKey<PoiType> LORDJAYDA_POI_KEY = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, Burgers.res( "lordjayda_poi"));
     public static final PoiType LORDJAYDA_POI = Registry.register(BuiltInRegistries.POINT_OF_INTEREST_TYPE, LORDJAYDA_POI_KEY, new PoiType(Set.of(ModBlocks.CUTTING_BOARD.defaultBlockState()), 1, 5)
     );
 
@@ -31,7 +30,7 @@ public class ModVillagers {
 
     private static VillagerProfession registerVillagerProfession(String id, String title, ResourceKey<PoiType> poi,
                                                                  SoundEvent sound, Int2ObjectMap<ResourceKey<TradeSet>> map) {
-        return Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, Identifier.fromNamespaceAndPath(Burgers.MOD_ID, id), new VillagerProfession(
+        return Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, Burgers.res( id), new VillagerProfession(
                 Component.translatable("villager_profession.burgers." + id), holder -> holder.is(poi), holder -> holder.is(poi),
                 ImmutableSet.of(), ImmutableSet.of(), sound, map));
     }

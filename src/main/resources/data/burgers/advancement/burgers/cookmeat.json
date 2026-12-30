@@ -1,11 +1,11 @@
 {
-  "parent": "burgers:burgers/plant_custom",
+  "parent": "burgers:burgers/cutmeat",
   "criteria": {
-    "LETTUCE": {
+    "pattycook": {
       "conditions": {
         "items": [
           {
-            "items": "burgers:lettuce_head"
+            "items": "burgers:patty"
           }
         ]
       },
@@ -14,18 +14,18 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.tutorialmod.harvestcutsomplant.description"
+      "translate": "advancements.burgers.cookmeat.description"
     },
     "icon": {
-      "id": "burgers:lettuce_head"
+      "id": "burgers:patty"
     },
     "title": {
-      "translate": "advancements.tutorialmod.harvestcutsomplant.title"
+      "translate": "advancements.burgers.cookmeat.title"
     }
   },
   "requirements": [
     [
-      "LETTUCE"
+      "pattycook"
     ]
   ],
   "sends_telemetry_event": true

@@ -1,0 +1,41 @@
+{
+  "parent": "burgers:burgers/root",
+  "criteria": {
+    "lettuce": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "burgers:lettuce_headcrop"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "tomato": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "burgers:tomatocrop"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.burgers.plant_custom.description"
+    },
+    "icon": {
+      "id": "burgers:lettuce_seed"
+    },
+    "title": {
+      "translate": "advancements.burgers.plant_custom.title"
+    }
+  },
+  "requirements": [
+    [
+      "lettuce",
+      "tomato"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

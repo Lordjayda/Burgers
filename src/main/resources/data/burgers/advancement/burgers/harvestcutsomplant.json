@@ -1,0 +1,43 @@
+{
+  "parent": "burgers:burgers/plant_custom",
+  "criteria": {
+    "customplant": {
+      "conditions": {
+        "items": [
+          {
+            "items": "burgers:tomato"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "customplant2": {
+      "conditions": {
+        "items": [
+          {
+            "items": "burgers:lettuce"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.burgers.harvestcutsomplant.description"
+    },
+    "icon": {
+      "id": "burgers:lettuce_head"
+    },
+    "title": {
+      "translate": "advancements.burgers.harvestcutsomplant.title"
+    }
+  },
+  "requirements": [
+    [
+      "customplant",
+      "customplant2"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

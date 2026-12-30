@@ -16,11 +16,10 @@ import org.slf4j.LoggerFactory;
 
 public class Burgers implements ModInitializer {
 	public static final String MOD_ID = "burgers";
-	public static final String MODID = "burgers";
 
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 	public static Identifier res(String name) {
-		return Identifier.fromNamespaceAndPath(MODID, name);
+		return Identifier.fromNamespaceAndPath(MOD_ID, name);
 	}
 
 

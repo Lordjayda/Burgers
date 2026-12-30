@@ -26,16 +26,16 @@ public class CuttingBoardBlockEntityRenderer implements BlockEntityRenderer<Cutt
     }
 
     @Override
-    public CuttingBoardBlockEntityRendererState createRenderState() {
+    public @NonNull CuttingBoardBlockEntityRendererState createRenderState() {
         return new CuttingBoardBlockEntityRendererState();
     }
 
     @Override
     public void extractRenderState(
-            CuttingBoardBlockEntity blockEntity,
-            CuttingBoardBlockEntityRendererState state,
+            @NonNull CuttingBoardBlockEntity blockEntity,
+            @NonNull CuttingBoardBlockEntityRendererState state,
             float partialTicks,
-            Vec3 cameraPosition,
+            @NonNull Vec3 cameraPosition,
             ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress
     ) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
@@ -73,10 +73,10 @@ public class CuttingBoardBlockEntityRenderer implements BlockEntityRenderer<Cutt
     ) {
         poseStack.pushPose();
 
-        poseStack.translate(1f, 0.0f, 1f);
+        poseStack.translate(0.5f, 0.0f, 0.5f);
         poseStack.rotate(Axis.YP.rotationDegrees(getRotationDegrees(state.facing)));
-        poseStack.translate(-0.25f, 0.25f, -0.25f);
-        poseStack.scale(0.4f, 0.4f, 0.4f);
+        poseStack.translate(-0.3f, 0.25f, -0.3f);
+        poseStack.scale(0.55f, 0.55f, 0.55f);
 
         state.itemStackRenderState.submit(
                 poseStack,
