@@ -3,6 +3,7 @@ package net.lordjayda.burgers.creativemodetab;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.lordjayda.burgers.Burgers;
 import net.lordjayda.burgers.block.ModBlocks;
+import net.lordjayda.burgers.block.entity.ModBlockEntities;
 import net.lordjayda.burgers.item.ModItems;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,6 +34,7 @@ public class ModCreativeModeTabs {
                                 output.accept(ModBlocks.CUTTING_BOARD);
                                 output.accept(ModBlocks.ASSEMBLER);
                                 output.accept(ModItems.FRIES);
+                                output.accept(ModItems.SALT);
                             }).build());
 //hier neuen output für etwas im creative tab
     public static void registerModCreativeModeTabs(){
